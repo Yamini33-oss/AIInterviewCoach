@@ -1,0 +1,150 @@
+@import 'tailwindcss';
+
+@theme {
+  /* ===== Brand palette ===== */
+  --color-cream: #fff8f2;
+  --color-cream-50: #fffaf6;
+  --color-cream-100: #fff4ea;
+  --color-cream-200: #fce8d8;
+
+  --color-ink: #141414;
+  --color-ink-soft: #2b2a2e;
+  --color-ink-muted: #6b676f;
+
+  --color-violet: #6d4aff;
+  --color-violet-soft: #8f73ff;
+  --color-violet-tint: #efeaff;
+
+  --color-coral: #ff6b6b;
+  --color-coral-soft: #ff9494;
+
+  --color-orange: #ff9f43;
+  --color-orange-soft: #ffbb7a;
+
+  --color-pink: #ff5da2;
+  --color-pink-soft: #ff8cc0;
+
+  --color-line: #f0e4d8;
+  --color-line-strong: #e6d6c5;
+
+  /* ===== Typography ===== */
+  --font-sans: 'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif;
+  --font-serif: 'Instrument Serif', ui-serif, Georgia, serif;
+
+  /* ===== Shadows ===== */
+  --shadow-soft: 0 1px 2px rgba(20, 20, 20, 0.04), 0 8px 24px -8px rgba(20, 20, 20, 0.08);
+  --shadow-card: 0 1px 3px rgba(20, 20, 20, 0.04), 0 12px 32px -12px rgba(109, 74, 255, 0.12);
+  --shadow-lift: 0 2px 4px rgba(20, 20, 20, 0.05), 0 24px 48px -16px rgba(109, 74, 255, 0.18);
+
+  /* ===== Easing ===== */
+  --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@layer base {
+  * {
+    border-color: var(--color-line);
+  }
+
+  html {
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    background-color: var(--color-cream);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    font-feature-settings: 'ss01', 'cv01';
+  }
+
+  ::selection {
+    background-color: var(--color-violet);
+    color: white;
+  }
+
+  /* Custom scrollbar */
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+  ::-webkit-scrollbar-track {
+    background: var(--color-cream-100);
+  }
+  ::-webkit-scrollbar-thumb {
+    background: var(--color-line-strong);
+    border-radius: 999px;
+    border: 2px solid var(--color-cream-100);
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: var(--color-violet);
+  }
+}
+
+@layer utilities {
+  .font-serif {
+    font-family: var(--font-serif);
+  }
+
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  .text-pretty {
+    text-wrap: pretty;
+  }
+
+  /* Grain overlay for warmth */
+  .grain {
+    position: relative;
+  }
+  .grain::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0.035;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' /%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' /%3E%3C/svg%3E");
+  }
+
+  .gradient-text {
+    background: linear-gradient(120deg, var(--color-violet), var(--color-pink) 50%, var(--color-orange));
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  .gradient-text-warm {
+    background: linear-gradient(120deg, var(--color-coral), var(--color-orange), var(--color-pink));
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  .mask-fade-b {
+    -webkit-mask-image: linear-gradient(to bottom, black 70%, transparent);
+    mask-image: linear-gradient(to bottom, black 70%, transparent);
+  }
+}
+
+@keyframes float-slow {
+  0%, 100% { transform: translate3d(0, 0, 0) rotate(0deg); }
+  50% { transform: translate3d(0, -24px, 0) rotate(2deg); }
+}
+@keyframes float-slower {
+  0%, 100% { transform: translate3d(0, 0, 0) rotate(0deg); }
+  50% { transform: translate3d(0, 18px, 0) rotate(-2deg); }
+}
+@keyframes drift {
+  0% { transform: translate3d(0,0,0) scale(1); }
+  50% { transform: translate3d(20px,-10px,0) scale(1.04); }
+  100% { transform: translate3d(0,0,0) scale(1); }
+}
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+.animate-float-slow { animation: float-slow 9s ease-in-out infinite; }
+.animate-float-slower { animation: float-slower 12s ease-in-out infinite; }
+.animate-drift { animation: drift 14s ease-in-out infinite; }
